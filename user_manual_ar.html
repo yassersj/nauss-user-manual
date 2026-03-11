@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دليل المستخدم - نظام تخطيط المهام | جامعة نايف</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy: #0d1f3c;
+            --navy-mid: #1a3560;
+            --gold: #c8922a;
+            --gold-light: #e8b84b;
+            --cream: #faf8f4;
+            --cream-dark: #f0ece3;
+            --surface: #ffffff;
+            --text: #1e2d3d;
+            --text-mid: #3d5166;
+            --text-light: #6b7f96;
+            --border: #dde4ec;
+            --step-bg: #eef4ff;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        @media print {
+            * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+            .site-header { position: static; }
+            .sidebar { display: none; }
+            .layout { grid-template-columns: 1fr; }
+            .section { break-inside: avoid; }
+        }
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: var(--cream);
+            color: var(--text);
+            line-height: 1.8;
+            font-size: 15px;
+        }
+        .site-header {
+            background: var(--navy);
+            color: white;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.25);
+        }
+        .header-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0.9rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+        .header-logo { display: flex; align-items: center; gap: 0.75rem; }
+        .logo-mark {
+            width: 40px; height: 40px;
+            background: var(--gold);
+            border-radius: 8px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.1rem; font-weight: 800; color: var(--navy); flex-shrink: 0;
+        }
+        .header-title { font-size: 0.93rem; font-weight: 600; line-height: 1.3; color: rgba(255,255,255,0.95); }
+        .header-title small { display: block; font-size: 0.76rem; color: var(--gold-light); font-weight: 400; }
+        .header-badge {
+            background: rgba(200,146,42,0.2); border: 1px solid rgba(200,146,42,0.4);
+            color: var(--gold-light); padding: 0.3rem 0.9rem; border-radius: 20px; font-size: 0.8rem; font-weight: 500;
+        }
+        .hero {
+            background: linear-gradient(145deg, var(--navy) 0%, var(--navy-mid) 100%);
+            color: white; padding: 4rem 2rem; text-align: center; position: relative; overflow: hidden;
+        }
+        .hero::before {
+            content: ''; position: absolute; inset: 0;
+            background: radial-gradient(ellipse at 50% 120%, rgba(200,146,42,0.15) 0%, transparent 70%);
+        }
+        .hero-content { position: relative; max-width: 720px; margin: 0 auto; }
+        .hero-tag {
+            display: inline-block; background: rgba(200,146,42,0.2); border: 1px solid rgba(200,146,42,0.5);
+            color: var(--gold-light); padding: 0.35rem 1.1rem; border-radius: 20px;
+            font-size: 0.82rem; font-weight: 600; margin-bottom: 1.5rem;
+        }
+        .hero h1 {
+            font-family: 'Amiri', serif; font-size: clamp(1.8rem, 4vw, 2.8rem);
+            font-weight: 700; line-height: 1.4; margin-bottom: 1rem; color: white;
+        }
+        .hero p { font-size: 1rem; color: rgba(255,255,255,0.72); max-width: 520px; margin: 0 auto 2rem; line-height: 1.9; }
+        .hero-roles { display: flex; justify-content: center; gap: 0.6rem; flex-wrap: wrap; }
+        .role-pill {
+            background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2);
+            color: rgba(255,255,255,0.85); padding: 0.4rem 1rem; border-radius: 20px; font-size: 0.82rem;
+        }
+        .layout {
+            max-width: 1200px; margin: 0 auto; padding: 3rem 2rem;
+            display: grid; grid-template-columns: 220px 1fr; gap: 3rem; align-items: start;
+        }
+        .sidebar { position: sticky; top: 68px; }
+        .nav-card { background: var(--surface); border-radius: 14px; overflow: hidden; box-shadow: 0 2px 16px rgba(13,31,60,0.08); border: 1px solid var(--border); }
+        .nav-card-header { background: var(--navy); color: white; padding: 0.9rem 1.2rem; font-size: 0.8rem; font-weight: 700; }
+        .nav-items { padding: 0.6rem; }
+        .nav-item {
+            display: flex; align-items: center; gap: 0.7rem; padding: 0.6rem 0.8rem;
+            border-radius: 8px; text-decoration: none; color: var(--text-mid); font-size: 0.87rem; font-weight: 500; transition: all 0.2s;
+        }
+        .nav-item:hover { background: var(--step-bg); color: var(--navy); }
+        .nav-num {
+            width: 22px; height: 22px; background: var(--cream-dark); border-radius: 50%;
+            display: flex; align-items: center; justify-content: center; font-size: 0.72rem; font-weight: 700; color: var(--navy); flex-shrink: 0;
+        }
+        .main { min-width: 0; }
+        .section {
+            background: var(--surface); border-radius: 16px; margin-bottom: 2.5rem; overflow: hidden;
+            box-shadow: 0 2px 20px rgba(13,31,60,0.07); border: 1px solid var(--border);
+            animation: fadeUp 0.5s ease both;
+        }
+        @keyframes fadeUp { from { opacity:0; transform:translateY(16px); } to { opacity:1; transform:translateY(0); } }
+        .section:nth-child(1){animation-delay:0.05s} .section:nth-child(2){animation-delay:0.1s}
+        .section:nth-child(3){animation-delay:0.15s} .section:nth-child(4){animation-delay:0.2s}
+        .section-header {
+            background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
+            padding: 1.6rem 2rem; display: flex; align-items: center; gap: 1rem;
+        }
+        .section-num {
+            width: 44px; height: 44px; background: rgba(200,146,42,0.2); border: 2px solid var(--gold);
+            border-radius: 10px; display: flex; align-items: center; justify-content: center;
+            font-size: 1.1rem; font-weight: 800; color: var(--gold-light); flex-shrink: 0;
+        }
+        .section-header-text h2 { font-family:'Amiri',serif; font-size:1.25rem; font-weight:700; color:white; }
+        .section-header-text p { font-size:0.82rem; color:rgba(255,255,255,0.6); margin-top:0.2rem; }
+        .section-body { padding: 2rem; }
+        .subsection { margin-bottom: 2rem; }
+        .subsection:last-child { margin-bottom: 0; }
+        h3 {
+            font-size: 1rem; font-weight: 700; color: var(--navy); margin-bottom: 0.8rem;
+            display: flex; align-items: center; gap: 0.6rem;
+        }
+        h3::before { content:''; display:inline-block; width:4px; height:18px; background:var(--gold); border-radius:2px; flex-shrink:0; }
+        p { color: var(--text-mid); margin-bottom: 1rem; line-height: 1.85; }
+        .steps-list { background: var(--step-bg); border-radius: 12px; padding: 1.2rem 1.4rem; margin: 1rem 0; }
+        .step { display:flex; align-items:flex-start; gap:1rem; padding:0.7rem 0; border-bottom:1px solid rgba(13,31,60,0.06); }
+        .step:last-child { border-bottom:none; padding-bottom:0; }
+        .step:first-child { padding-top:0; }
+        .step-num {
+            width:28px; height:28px; background:var(--navy); color:white; border-radius:50%;
+            display:flex; align-items:center; justify-content:center; font-size:0.78rem; font-weight:700; flex-shrink:0; margin-top:2px;
+        }
+        .step-text { font-size:0.92rem; color:var(--text); line-height:1.7; }
+        .step-text ul { margin-top:0.5rem; padding-right:1.2rem; }
+        .step-text li { margin-bottom:0.3rem; }
+        .badge {
+            display:inline-block; background:var(--cream-dark); border:1px solid var(--border);
+            color:var(--navy); padding:0.15rem 0.55rem; border-radius:5px; font-size:0.8rem; font-weight:600;
+        }
+        .note {
+            background:#fffbeb; border-right:4px solid var(--gold); padding:0.9rem 1.2rem;
+            border-radius:0 10px 10px 0; margin:1rem 0; font-size:0.9rem; color:var(--text);
+        }
+        .ai-box {
+            background: linear-gradient(135deg, #f8f5ff 0%, #ede9ff 100%);
+            border: 1px solid #c4b5fd; border-radius:12px; padding:1.4rem 1.6rem; margin:1.2rem 0; position:relative; overflow:hidden;
+        }
+        .ai-box::before {
+            content:''; position:absolute; top:0; right:0; width:80px; height:80px;
+            background:radial-gradient(circle, rgba(124,58,237,0.12) 0%, transparent 70%);
+        }
+        .ai-box-header { display:flex; align-items:center; gap:0.6rem; margin-bottom:0.7rem; }
+        .ai-icon {
+            width:30px; height:30px; background:#7c3aed; border-radius:8px;
+            display:flex; align-items:center; justify-content:center; font-size:0.85rem; flex-shrink:0;
+        }
+        .ai-box-title { font-size:0.95rem; font-weight:700; color:#5b21b6; }
+        .ai-box p { color:#4c1d95; font-size:0.9rem; margin-bottom:0.7rem; }
+        .ai-box ul { padding-right:1.2rem; color:#4c1d95; }
+        .ai-box li { font-size:0.88rem; margin-bottom:0.4rem; }
+        .ai-box strong { color:#6d28d9; }
+        .img-wrap { margin:1.2rem 0; border-radius:10px; overflow:hidden; border:1px solid var(--border); box-shadow:0 4px 20px rgba(13,31,60,0.08); }
+        .img-wrap img { display:block; width:100%; height:auto; }
+        .features-list { list-style:none; padding:0; margin:0.8rem 0 1rem; }
+        .features-list li { display:flex; align-items:flex-start; gap:0.7rem; padding:0.45rem 0; font-size:0.92rem; color:var(--text-mid); border-bottom:1px solid rgba(0,0,0,0.04); }
+        .features-list li:last-child { border-bottom:none; }
+        .feat-dot { width:7px; height:7px; background:var(--gold); border-radius:50%; flex-shrink:0; margin-top:8px; }
+        .divider { height:1px; background:var(--border); margin:1.8rem 0; }
+        footer { background:var(--navy); color:rgba(255,255,255,0.55); text-align:center; padding:2rem; font-size:0.82rem; margin-top:2rem; }
+        footer span { color:var(--gold-light); }
+        @media(max-width:768px){ .layout{ grid-template-columns:1fr; padding:1.5rem 1rem; } .sidebar{position:static;} .hero{padding:2.5rem 1rem;} }
+    </style>
+</head>
+<body>
+
+<header class="site-header">
+    <div class="header-inner">
+        <div class="header-logo">
+            <div class="logo-mark">ن</div>
+            <div class="header-title">
+                نظام تخطيط المهام
+                <small>جامعة نايف العربية للعلوم الأمنية</small>
+            </div>
+        </div>
+        <div class="header-badge">دليل المستخدم</div>
+    </div>
+</header>
+
+<section class="hero">
+    <div class="hero-content">
+        <div class="hero-tag">📋 الإصدار الرسمي</div>
+        <h1>دليل المستخدم الشامل<br>لنظام تخطيط المهام<br><span style="font-size:0.65em; color:var(--gold-light); font-weight:400; font-family:'Cairo',sans-serif;">المدعوم بالذكاء الاصطناعي</span></h1>
+        <p>منصة ذكية لإدارة المهام والخطط اليومية مدعومة بتقنيات الذكاء الاصطناعي.</p>
+        <div class="hero-roles">
+            <span class="role-pill">👤 الموظف</span>
+            <span class="role-pill">🗂 رئيس القسم</span>
+            <span class="role-pill">🏛 مدير الإدارة</span>
+        </div>
+    </div>
+</section>
+
+<div class="layout">
+    <aside class="sidebar">
+        <div class="nav-card">
+            <div class="nav-card-header">📑 محتويات الدليل</div>
+            <div class="nav-items">
+                <a class="nav-item" href="#sec1"><span class="nav-num">1</span> الدخول إلى النظام</a>
+                <a class="nav-item" href="#sec2"><span class="nav-num">2</span> دليل الموظف</a>
+                <a class="nav-item" href="#sec3"><span class="nav-num">3</span> دليل رئيس القسم</a>
+                <a class="nav-item" href="#sec4"><span class="nav-num">4</span> دليل مدير الإدارة</a>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main">
+
+        <!-- SECTION 1 -->
+        <div class="section" id="sec1">
+            <div class="section-header">
+                <div class="section-num">١</div>
+                <div class="section-header-text">
+                    <h2>الدخول إلى النظام</h2>
+                    <p>المصادقة عبر Active Directory الجامعي</p>
+                </div>
+            </div>
+            <div class="section-body">
+                <div class="subsection">
+                    <h3>خطوات تسجيل الدخول</h3>
+                    <p>استخدم اسم المستخدم وكلمة المرور الخاصة بحاسبك في الجامعة لتسجيل الدخول.</p>
+                    <div class="img-wrap">
+                        <img src="./login_page_ar_1773234915874.png" alt="صفحة تسجيل الدخول">
+                    </div>
+                    <div class="steps-list">
+                        <div class="step">
+                            <div class="step-num">1</div>
+                            <div class="step-text">انتقل إلى الرابط: <a href="https://holiday-tasks.nauss.edu.sa/" dir="ltr" style="color:var(--navy);font-weight:600;">https://holiday-tasks.nauss.edu.sa/</a></div>
+                        </div>
+                        <div class="step">
+                            <div class="step-num">2</div>
+                            <div class="step-text">أدخل اسم المستخدم الجامعي <strong>(samAccountName)</strong> في حقل اسم المستخدم.</div>
+                        </div>
+                        <div class="step">
+                            <div class="step-num">3</div>
+                            <div class="step-text">أدخل كلمة المرور الخاصة بك واضغط على زر <strong>تسجيل الدخول</strong>.</div>
+                        </div>
+                    </div>
+                    <div class="note">
+                        <strong>💡 خيارات اللغة:</strong> بمجرد تسجيل الدخول، يمكنك التبديل بين اللغتين العربية والإنجليزية بالضغط على زر <span class="badge">EN / ع</span> في الشريط العلوي.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 2 -->
+        <div class="section" id="sec2">
+            <div class="section-header">
+                <div class="section-num">٢</div>
+                <div class="section-header-text">
+                    <h2>دليل الموظف</h2>
+                    <p>تتبع المهام وتحديث التقدم</p>
+                </div>
+            </div>
+            <div class="section-body">
+                <div class="subsection">
+                    <h3>نظرة عامة على لوحة التحكم</h3>
+                    <p>بصفتك موظفاً، يمكنك استخدام النظام لتتبع المهام الموكلة إليك ومراجعة خطتك اليومية وتحديث تقدمك لمديريك. توفر لوحة التحكم نظرة شاملة على مهامك:</p>
+                    <ul class="features-list">
+                        <li><span class="feat-dot"></span><div><strong>بطاقات الإحصائيات:</strong> عرض نسبة الإنجاز الكلية، والمهام "قيد التنفيذ"، والمهام "المكتملة".</div></li>
+                        <li><span class="feat-dot"></span><div><strong>طابور العمل:</strong> قائمة بمهامك النشطة والقادمة مع تفاصيل كل مهمة.</div></li>
+                        <li><span class="feat-dot"></span><div><strong>خطة اليوم / المسار الأسبوعي:</strong> جدول زمني تفاعلي لمهامك خلال الأيام الحالية والقادمة.</div></li>
+                    </ul>
+                </div>
+                <div class="divider"></div>
+                <div class="subsection">
+                    <h3>تحديث تقدم المهمة</h3>
+                    <p>يجب عليك تحديث حالة مهامك بشكل دوري لإبقاء مديريك على علم بسير العمل.</p>
+                    <div class="steps-list">
+                        <div class="step">
+                            <div class="step-num">1</div>
+                            <div class="step-text">ابحث عن المهمة التي تريد تحديثها في <strong>طابور العمل</strong> الخاص بك.</div>
+                        </div>
+                        <div class="step">
+                            <div class="step-num">2</div>
+                            <div class="step-text">اضغط على زر <span class="badge">تحديث</span> الموجود على بطاقة المهمة.</div>
+                        </div>
+                    </div>
+                    <div class="img-wrap">
+                        <img src="./update_task_modal_ar_1773235048006.png" alt="نافذة تحديث المهمة">
+                    </div>
+                    <div class="steps-list">
+                        <div class="step">
+                            <div class="step-num">3</div>
+                            <div class="step-text">
+                                في نافذة التحديث، قم بتعديل:
+                                <ul>
+                                    <li><strong>الحالة:</strong> اختر من بين — لم تبدأ، قيد التنفيذ، مكتملة، أو متأخرة.</li>
+                                    <li><strong>شريط التقدم:</strong> اسحب الشريط لتحديد نسبة الإنجاز الحالية (من 0% إلى 100%).</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-num">4</div>
+                            <div class="step-text">اضغط على <span class="badge">حفظ التعديلات</span>. ستظهر عبارة <em>"تحديث معلق"</em> حتى يتم اعتماده من قبل المدير.</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="divider"></div>
+                <div class="subsection">
+                    <h3>الإرشاد الذكي للمهام بالذكاء الاصطناعي</h3>
+                    <div class="ai-box">
+                        <div class="ai-box-header">
+                            <div class="ai-icon">✨</div>
+                            <div class="ai-box-title">مساعد المهمة الذكي</div>
+                        </div>
+                        <p>تتضمن كل مهمة في طابور العمل الخاص بك لوحة إرشادية مولّدة بالذكاء الاصطناعي تزودك بتوجيهات عملية حول كيفية التعامل مع العمل وإنجازه. تساعدك هذه الميزة في:</p>
+                        <ul>
+                            <li><strong>البدء بشكل أسرع:</strong> يراجع الذكاء الاصطناعي عنوان المهمة ووصفها وأولويتها لاقتراح نقطة بداية واضحة ونهج عمل مناسب.</li>
+                            <li><strong>العمل بكفاءة أعلى:</strong> تلقي نصائح إنتاجية عملية مصممة خصيصاً لنوع المهمة التي تعمل عليها.</li>
+                            <li><strong>تجنب الأخطاء الشائعة:</strong> يسلط الذكاء الاصطناعي الضوء على التحديات المحتملة وأفضل الممارسات لتتمكن من تخطيط عملك بشكل مناسب.</li>
+                        </ul>
+                        <p style="margin-top:0.8rem;margin-bottom:0;">ابحث عن مربع <span class="badge">مساعد المهمة الذكي</span> في بطاقات المهام الخاصة بك للاستفادة من هذه التوصيات الذكية.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 3 -->
+        <div class="section" id="sec3">
+            <div class="section-header">
+                <div class="section-num">٣</div>
+                <div class="section-header-text">
+                    <h2>دليل رئيس القسم</h2>
+                    <p>إدارة الفريق وتوزيع المهام واعتماد الخطط</p>
+                </div>
+            </div>
+            <div class="section-body">
+                <div class="subsection">
+                    <h3>لوحة تحكم المدير</h3>
+                    <div class="img-wrap">
+                        <img src="./dashboard_section_manager_1773235226675.png" alt="لوحة تحكم رئيس القسم">
+                    </div>
+                    <p>بصفتك رئيس قسم، توفر لوحة التحكم إحصائيات شاملة على مستوى القسم:</p>
+                    <ul class="features-list">
+                        <li><span class="feat-dot"></span><div><strong>التقدم العام (نسبة الإنجاز):</strong> عرض إجمالي نسبة إنجاز القسم.</div></li>
+                        <li><span class="feat-dot"></span><div><strong>القوى العاملة:</strong> إحصائيات فردية لكل موظف — الطاقة الاستيعابية وحالة الخطط (مسودة، مرفوضة، إلخ).</div></li>
+                        <li><span class="feat-dot"></span><div><strong>بانتظار الموافقة:</strong> إبراز الخطط التي تتطلب مراجعتك بشكل عاجل.</div></li>
+                    </ul>
+                </div>
+                <div class="divider"></div>
+                <div class="subsection">
+                    <h3>إدارة خطط العمل</h3>
+                    <div class="img-wrap">
+                        <img src="./work_plans_section_manager_1773235239605.png" alt="خطط العمل لرئيس القسم">
+                    </div>
+                    <p>انتقل إلى صفحة <strong>خطط العمل</strong> من القائمة الجانبية لإدارة جداول فريقك.</p>
+                    <div class="steps-list">
+                        <div class="step">
+                            <div class="step-num">1</div>
+                            <div class="step-text">استخدم فلاتر <strong>النطاق الزمني</strong> و<strong>الموظف</strong> في الأعلى للتركيز على عضو معين من الفريق.</div>
+                        </div>
+                        <div class="step">
+                            <div class="step-num">2</div>
+                            <div class="step-text">راجع الخطط في حالة الطلب (المميزة بـ <span class="badge">مسودة</span>) لكل يوم في المخطط الزمني.</div>
+                        </div>
+                        <div class="step">
+                            <div class="step-num">3</div>
+                            <div class="step-text">اضغط على <strong>الإجراءات (علامة الترس ⚙)</strong> بجانب يوم محدد، ثم اضغط على <span class="badge">اعتماد</span> أو <span class="badge">رفض</span>.</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="divider"></div>
+                <div class="subsection">
+                    <h3>إنشاء الخطط بالذكاء الاصطناعي</h3>
+                    <div class="ai-box">
+                        <div class="ai-box-header">
+                            <div class="ai-icon">🤖</div>
+                            <div class="ai-box-title">توليد الخطة بالذكاء الاصطناعي</div>
+                        </div>
+                        <p>بدلاً من بناء خطط العمل اليومية يدوياً لكل موظف، استخدم مولّد الخطط الذكي لإنشاء جداول عمل محسّنة تلقائياً. اضغط على <span class="badge">توليد الخطة بالذكاء الاصطناعي</span> في صفحة خطط العمل ليقوم النظام بتوزيع المهام بذكاء على الفترة الزمنية المحددة.</p>
+                        <ul>
+                            <li><strong>جدولة تلقائية:</strong> يحلل الذكاء الاصطناعي المهام المعلقة والأولويات والساعات المقدرة لبناء خطة يومية متوازنة لكل موظف.</li>
+                            <li><strong>تحسين الوقت:</strong> يُرتَّب المهام لتعظيم الإنتاجية مع مراعاة توزيع عبء العمل ومستويات الأولوية.</li>
+                            <li><strong>مخرجات قابلة للتعديل:</strong> تُنشأ الخطط المولّدة بحالة مسودة، مما يمنحك التحكم الكامل لمراجعتها وتعديلها واعتمادها.</li>
+                        </ul>
+                        <p style="margin-top:0.8rem;margin-bottom:0;">يمكنك أيضاً استخدام <span class="badge">التوليد اليدوي</span> إذا كنت تفضل بناء الخطة بنفسك.</p>
+                    </div>
+                </div>
+                <div class="divider"></div>
+                <div class="subsection">
+                    <h3>إسناد مهمة جديدة</h3>
+                    <div class="steps-list">
+                        <div class="step">
+                            <div class="step-num">1</div>
+                            <div class="step-text">في صفحة خطط العمل الخاصة بالموظف، اضغط على <strong>علامة الترس ⚙</strong> ليوم محدد.</div>
+                        </div>
+                        <div class="step">
+                            <div class="step-num">2</div>
+                            <div class="step-text">اختر <span class="badge">إسناد مهمة جديدة</span> من القائمة.</div>
+                        </div>
+                    </div>
+                    <div class="img-wrap">
+                        <img src="./assign_task_modal_section_manager_1773235504576.png" alt="إضافة مهمة جديدة">
+                    </div>
+                    <div class="steps-list">
+                        <div class="step">
+                            <div class="step-num">3</div>
+                            <div class="step-text">قم بتعبئة: عنوان المهمة، الوصف، الأولوية، التقدير بالساعات، وتاريخ الاستحقاق.</div>
+                        </div>
+                        <div class="step">
+                            <div class="step-num">4</div>
+                            <div class="step-text">اضغط على <span class="badge">إسناد</span> لإضافة المهمة فوراً لخطة الموظف.</div>
+                        </div>
+                    </div>
+                    <div class="ai-box">
+                        <div class="ai-box-header">
+                            <div class="ai-icon">💡</div>
+                            <div class="ai-box-title">تلميحات ذكية للمهام</div>
+                        </div>
+                        <p>عند إسناد مهمة جديدة، يقوم النظام تلقائياً بتوليد إرشادات ذكية للموظف. يعني ذلك أن الموظف المُسند إليه سيحصل على اقتراحات ذكية حول كيفية التعامل مع المهمة، مما يساعده على البدء بسرعة والعمل بفعالية أكبر دون الحاجة إلى توجيهات إضافية منك.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 4 -->
+        <div class="section" id="sec4">
+            <div class="section-header">
+                <div class="section-num">٤</div>
+                <div class="section-header-text">
+                    <h2>دليل مدير الإدارة</h2>
+                    <p>الإشراف الشامل على جميع الأقسام والفرق</p>
+                </div>
+            </div>
+            <div class="section-body">
+                <div class="subsection">
+                    <h3>نظرة عامة على الإدارة</h3>
+                    <p>بصفتك مديراً للإدارة، لديك صلاحيات عليا للإشراف على جميع الأقسام التابعة لك، مما يتيح لك تحديد الاختناقات ومراجعة أداء القوى العاملة بشكل عام.</p>
+                    <div class="img-wrap">
+                        <img src="./dashboard_dept_manager_1773235591834.png" alt="لوحة تحكم مدير الإدارة">
+                    </div>
+                    <p>تشبه لوحة التحكم عرض رئيس القسم، ولكنها تتوسع لتشمل جميع الموظفين عبر كل الفروع. يمكنك استخدام <strong>الرسوم البيانية لفترة 60 يوماً</strong> لتحديد اتجاهات إنجاز المهام والتأخير على المدى البعيد.</p>
+                </div>
+                <div class="divider"></div>
+                <div class="subsection">
+                    <h3>اعتماد ومراجعة الخطط الإدارية</h3>
+                    <div class="steps-list">
+                        <div class="step">
+                            <div class="step-num">1</div>
+                            <div class="step-text">انتقل إلى <strong>خطط العمل</strong> لعرض مهام الموظفين عبر كامل الإدارة.</div>
+                        </div>
+                        <div class="step">
+                            <div class="step-num">2</div>
+                            <div class="step-text">استخدم المخطط الزمني للتحقق من المهام المتأخرة — ستظهر في قسم مخصص في أسفل الصفحة.</div>
+                        </div>
+                        <div class="step">
+                            <div class="step-num">3</div>
+                            <div class="step-text">تمتلك الصلاحيات الكاملة لـ <strong>اعتماد</strong> أو <strong>رفض</strong> الخطط إذا تأخر رؤساء الأقسام عن المراجعة.</div>
+                        </div>
+                        <div class="step">
+                            <div class="step-num">4</div>
+                            <div class="step-text">تحقق من <strong>السجل</strong> لأي مهمة بالضغط على زر الإجراءات واختيار <span class="badge">عرض السجل</span> لمراجعة كامل تاريخ التغييرات.</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="divider"></div>
+                <div class="subsection">
+                    <h3>الذكاء الاصطناعي عبر إدارتك</h3>
+                    <div class="ai-box">
+                        <div class="ai-box-header">
+                            <div class="ai-icon">🏛</div>
+                            <div class="ai-box-title">ذكاء اصطناعي على مستوى الإدارة الكاملة</div>
+                        </div>
+                        <p>بصفتك مدير إدارة، تستفيد من ميزات الذكاء الاصطناعي على كل مستوى في الهيكل التنظيمي:</p>
+                        <ul>
+                            <li>يستخدم رؤساء الأقسام تحت إشرافك <span class="badge">توليد الخطة بالذكاء الاصطناعي</span> لإنشاء خطط عمل محسّنة لفرقهم.</li>
+                            <li>يحصل جميع الموظفين على إرشادات ذكية مولّدة تلقائياً لتحسين إنتاجيتهم اليومية.</li>
+                            <li>يضمن ذلك جودة وكفاءة متسقة عبر إدارتك بالكامل دون الحاجة إلى إشراف يدوي إضافي.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+</div>
+
+<footer>
+    <p>جامعة نايف العربية للعلوم الأمنية — <span>نظام تخطيط المهام</span></p>
+    <p style="margin-top:0.4rem;">وكالة الموارد المؤسسية | إدارة تقنية المعلومات</p>
+</footer>
+
+</body>
+</html>

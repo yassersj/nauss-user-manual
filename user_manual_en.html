@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Manual - Task Planning System | NAUSS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy: #0d1f3c;
+            --navy-mid: #1a3560;
+            --gold: #c8922a;
+            --gold-light: #e8b84b;
+            --cream: #faf8f4;
+            --cream-dark: #f0ece3;
+            --surface: #ffffff;
+            --text: #1e2d3d;
+            --text-mid: #3d5166;
+            --text-light: #6b7f96;
+            --border: #dde4ec;
+            --step-bg: #eef4ff;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        @media print {
+            * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+            .site-header { position: static; }
+            .sidebar { display: none; }
+            .layout { grid-template-columns: 1fr; }
+            .section { break-inside: avoid; }
+        }
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--cream);
+            color: var(--text);
+            line-height: 1.75;
+            font-size: 15px;
+        }
+        .site-header {
+            background: var(--navy);
+            color: white;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.25);
+        }
+        .header-inner {
+            max-width: 1200px; margin: 0 auto; padding: 0.9rem 2rem;
+            display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+        }
+        .header-logo { display: flex; align-items: center; gap: 0.75rem; }
+        .logo-mark {
+            width: 40px; height: 40px; background: var(--gold); border-radius: 8px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 0.85rem; font-weight: 800; color: var(--navy); flex-shrink: 0; letter-spacing: -0.03em;
+        }
+        .header-title { font-size: 0.93rem; font-weight: 600; line-height: 1.3; color: rgba(255,255,255,0.95); }
+        .header-title small { display: block; font-size: 0.76rem; color: var(--gold-light); font-weight: 400; }
+        .header-badge {
+            background: rgba(200,146,42,0.2); border: 1px solid rgba(200,146,42,0.4);
+            color: var(--gold-light); padding: 0.3rem 0.9rem; border-radius: 20px; font-size: 0.8rem; font-weight: 500;
+        }
+        .hero {
+            background: linear-gradient(145deg, var(--navy) 0%, var(--navy-mid) 100%);
+            color: white; padding: 4rem 2rem; text-align: center; position: relative; overflow: hidden;
+        }
+        .hero::before {
+            content: ''; position: absolute; inset: 0;
+            background: radial-gradient(ellipse at 50% 120%, rgba(200,146,42,0.15) 0%, transparent 70%);
+        }
+        .hero-content { position: relative; max-width: 720px; margin: 0 auto; }
+        .hero-tag {
+            display: inline-block; background: rgba(200,146,42,0.2); border: 1px solid rgba(200,146,42,0.5);
+            color: var(--gold-light); padding: 0.35rem 1.1rem; border-radius: 20px;
+            font-size: 0.82rem; font-weight: 600; margin-bottom: 1.5rem;
+        }
+        .hero h1 {
+            font-family: 'Lora', serif; font-size: clamp(1.7rem, 4vw, 2.6rem);
+            font-weight: 700; line-height: 1.35; margin-bottom: 1rem; color: white;
+        }
+        .hero p { font-size: 1rem; color: rgba(255,255,255,0.72); max-width: 540px; margin: 0 auto 2rem; }
+        .hero-roles { display: flex; justify-content: center; gap: 0.6rem; flex-wrap: wrap; }
+        .role-pill {
+            background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2);
+            color: rgba(255,255,255,0.85); padding: 0.4rem 1rem; border-radius: 20px; font-size: 0.82rem;
+        }
+        .layout {
+            max-width: 1200px; margin: 0 auto; padding: 3rem 2rem;
+            display: grid; grid-template-columns: 230px 1fr; gap: 3rem; align-items: start;
+        }
+        .sidebar { position: sticky; top: 68px; }
+        .nav-card { background: var(--surface); border-radius: 14px; overflow: hidden; box-shadow: 0 2px 16px rgba(13,31,60,0.08); border: 1px solid var(--border); }
+        .nav-card-header { background: var(--navy); color: white; padding: 0.9rem 1.2rem; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; }
+        .nav-items { padding: 0.6rem; }
+        .nav-item {
+            display: flex; align-items: center; gap: 0.7rem; padding: 0.6rem 0.8rem;
+            border-radius: 8px; text-decoration: none; color: var(--text-mid); font-size: 0.86rem; font-weight: 500; transition: all 0.2s;
+        }
+        .nav-item:hover { background: var(--step-bg); color: var(--navy); }
+        .nav-num {
+            width: 22px; height: 22px; background: var(--cream-dark); border-radius: 50%;
+            display: flex; align-items: center; justify-content: center; font-size: 0.72rem; font-weight: 700; color: var(--navy); flex-shrink: 0;
+        }
+        .main { min-width: 0; }
+        .section {
+            background: var(--surface); border-radius: 16px; margin-bottom: 2.5rem; overflow: hidden;
+            box-shadow: 0 2px 20px rgba(13,31,60,0.07); border: 1px solid var(--border);
+            animation: fadeUp 0.5s ease both;
+        }
+        @keyframes fadeUp { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:translateY(0)} }
+        .section:nth-child(1){animation-delay:0.05s} .section:nth-child(2){animation-delay:0.1s}
+        .section:nth-child(3){animation-delay:0.15s} .section:nth-child(4){animation-delay:0.2s}
+        .section-header {
+            background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
+            padding: 1.6rem 2rem; display: flex; align-items: center; gap: 1rem;
+        }
+        .section-num {
+            width: 44px; height: 44px; background: rgba(200,146,42,0.2); border: 2px solid var(--gold);
+            border-radius: 10px; display: flex; align-items: center; justify-content: center;
+            font-size: 1.1rem; font-weight: 800; color: var(--gold-light); flex-shrink: 0;
+        }
+        .section-header-text h2 { font-family:'Lora',serif; font-size:1.2rem; font-weight:700; color:white; }
+        .section-header-text p { font-size:0.82rem; color:rgba(255,255,255,0.6); margin-top:0.2rem; }
+        .section-body { padding: 2rem; }
+        .subsection { margin-bottom: 2rem; }
+        .subsection:last-child { margin-bottom: 0; }
+        h3 {
+            font-size: 0.98rem; font-weight: 700; color: var(--navy); margin-bottom: 0.8rem;
+            display: flex; align-items: center; gap: 0.6rem;
+        }
+        h3::before { content:''; display:inline-block; width:4px; height:18px; background:var(--gold); border-radius:2px; flex-shrink:0; }
+        p { color: var(--text-mid); margin-bottom: 1rem; line-height: 1.8; }
+        .steps-list { background: var(--step-bg); border-radius: 12px; padding: 1.2rem 1.4rem; margin: 1rem 0; }
+        .step { display:flex; align-items:flex-start; gap:1rem; padding:0.7rem 0; border-bottom:1px solid rgba(13,31,60,0.06); }
+        .step:last-child { border-bottom:none; padding-bottom:0; }
+        .step:first-child { padding-top:0; }
+        .step-num {
+            width:28px; height:28px; background:var(--navy); color:white; border-radius:50%;
+            display:flex; align-items:center; justify-content:center; font-size:0.78rem; font-weight:700; flex-shrink:0; margin-top:2px;
+        }
+        .step-text { font-size:0.92rem; color:var(--text); line-height:1.7; }
+        .step-text ul { margin-top:0.5rem; padding-left:1.2rem; }
+        .step-text li { margin-bottom:0.3rem; }
+        .badge {
+            display:inline-block; background:var(--cream-dark); border:1px solid var(--border);
+            color:var(--navy); padding:0.15rem 0.55rem; border-radius:5px; font-size:0.8rem; font-weight:600;
+        }
+        .note {
+            background:#fffbeb; border-left:4px solid var(--gold); padding:0.9rem 1.2rem;
+            border-radius:0 10px 10px 0; margin:1rem 0; font-size:0.9rem; color:var(--text);
+        }
+        .ai-box {
+            background: linear-gradient(135deg, #f8f5ff 0%, #ede9ff 100%);
+            border: 1px solid #c4b5fd; border-radius:12px; padding:1.4rem 1.6rem; margin:1.2rem 0; position:relative; overflow:hidden;
+        }
+        .ai-box::before {
+            content:''; position:absolute; top:0; left:0; width:80px; height:80px;
+            background:radial-gradient(circle, rgba(124,58,237,0.12) 0%, transparent 70%);
+        }
+        .ai-box-header { display:flex; align-items:center; gap:0.6rem; margin-bottom:0.7rem; }
+        .ai-icon {
+            width:30px; height:30px; background:#7c3aed; border-radius:8px;
+            display:flex; align-items:center; justify-content:center; font-size:0.85rem; flex-shrink:0;
+        }
+        .ai-box-title { font-size:0.95rem; font-weight:700; color:#5b21b6; }
+        .ai-box p { color:#4c1d95; font-size:0.9rem; margin-bottom:0.7rem; }
+        .ai-box ul { padding-left:1.2rem; color:#4c1d95; }
+        .ai-box li { font-size:0.88rem; margin-bottom:0.4rem; }
+        .ai-box strong { color:#6d28d9; }
+        .img-wrap { margin:1.2rem 0; border-radius:10px; overflow:hidden; border:1px solid var(--border); box-shadow:0 4px 20px rgba(13,31,60,0.08); }
+        .img-wrap img { display:block; width:100%; height:auto; }
+        .features-list { list-style:none; padding:0; margin:0.8rem 0 1rem; }
+        .features-list li { display:flex; align-items:flex-start; gap:0.7rem; padding:0.45rem 0; font-size:0.92rem; color:var(--text-mid); border-bottom:1px solid rgba(0,0,0,0.04); }
+        .features-list li:last-child { border-bottom:none; }
+        .feat-dot { width:7px; height:7px; background:var(--gold); border-radius:50%; flex-shrink:0; margin-top:8px; }
+        .divider { height:1px; background:var(--border); margin:1.8rem 0; }
+        footer { background:var(--navy); color:rgba(255,255,255,0.55); text-align:center; padding:2rem; font-size:0.82rem; margin-top:2rem; }
+        footer span { color:var(--gold-light); }
+        @media(max-width:768px){ .layout{grid-template-columns:1fr; padding:1.5rem 1rem;} .sidebar{position:static;} .hero{padding:2.5rem 1rem;} }
+    </style>
+</head>
+<body>
+
+<header class="site-header">
+    <div class="header-inner">
+        <div class="header-logo">
+            <div class="logo-mark">N</div>
+            <div class="header-title">
+                Task Planning System
+                <small>Naif Arab University for Security Sciences</small>
+            </div>
+        </div>
+        <div class="header-badge">User Manual</div>
+    </div>
+</header>
+
+<section class="hero">
+    <div class="hero-content">
+        <div class="hero-tag">📋 Official Release</div>
+        <h1>Comprehensive User Manual<br>Task Planning System<br><span style="font-size:0.6em; color:var(--gold-light); font-weight:400; font-family:'DM Sans',sans-serif; letter-spacing:0.02em;">AI-Powered</span></h1>
+        <p>An intelligent task management platform powered by AI, designed to elevate institutional work efficiency across all levels.</p>
+        <div class="hero-roles">
+            <span class="role-pill">👤 Employee</span>
+            <span class="role-pill">🗂 Section Manager</span>
+            <span class="role-pill">🏛 Department Manager</span>
+        </div>
+    </div>
+</section>
+
+<div class="layout">
+    <aside class="sidebar">
+        <div class="nav-card">
+            <div class="nav-card-header">📑 Contents</div>
+            <div class="nav-items">
+                <a class="nav-item" href="#sec1"><span class="nav-num">1</span> Accessing the System</a>
+                <a class="nav-item" href="#sec2"><span class="nav-num">2</span> Employee Guide</a>
+                <a class="nav-item" href="#sec3"><span class="nav-num">3</span> Section Manager Guide</a>
+                <a class="nav-item" href="#sec4"><span class="nav-num">4</span> Department Manager Guide</a>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main">
+
+        <!-- SECTION 1 -->
+        <div class="section" id="sec1">
+            <div class="section-header">
+                <div class="section-num">1</div>
+                <div class="section-header-text">
+                    <h2>Accessing the System</h2>
+                    <p>Authentication via NAUSS Active Directory</p>
+                </div>
+            </div>
+            <div class="section-body">
+                <div class="subsection">
+                    <h3>Login Process</h3>
+                    <p>Access the Task Planning System securely using your NAUSS Active Directory credentials.</p>
+                    <div class="img-wrap">
+                        <img src="./login_page_ar_1773234915874.png" alt="System Login Page">
+                    </div>
+                    <div class="steps-list">
+                        <div class="step">
+                            <div class="step-num">1</div>
+                            <div class="step-text">Navigate to <a href="https://holiday-tasks.nauss.edu.sa/" style="color:var(--navy);font-weight:600;">https://holiday-tasks.nauss.edu.sa/</a></div>
+                        </div>
+                        <div class="step">
+                            <div class="step-num">2</div>
+                            <div class="step-text">Enter your university username <strong>(samAccountName)</strong> in the Username field.</div>
+                        </div>
+                        <div class="step">
+                            <div class="step-num">3</div>
+                            <div class="step-text">Enter your password in the Password field and click <strong>Login</strong>.</div>
+                        </div>
+                    </div>
+                    <div class="note">
+                        <strong>💡 Language Options:</strong> Once logged in, toggle between Arabic and English by clicking the <span class="badge">EN / ع</span> button in the top header.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 2 -->
+        <div class="section" id="sec2">
+            <div class="section-header">
+                <div class="section-num">2</div>
+                <div class="section-header-text">
+                    <h2>Employee Guide</h2>
+                    <p>Tracking tasks and reporting progress</p>
+                </div>
+            </div>
+            <div class="section-body">
+                <div class="subsection">
+                    <h3>Dashboard Overview</h3>
+                    <p>As an employee, use the system to track your assigned tasks, review your daily plan, and report progress to your managers. Your dashboard provides a complete overview:</p>
+                    <div class="img-wrap">
+                        <img src="./dashboard_en_1773234986645.png" alt="Employee Dashboard">
+                    </div>
+                    <ul class="features-list">
+                        <li><span class="feat-dot"></span><div><strong>Stats Cards:</strong> View your overall completion percentage, tasks In Progress, and Completed tasks.</div></li>
+                        <li><span class="feat-dot"></span><div><strong>Work Queue:</strong> A list of your active and upcoming tasks with full details for each.</div></li>
+                        <li><span class="feat-dot"></span><div><strong>Weekly Route / Today's Plan:</strong> An interactive schedule of your tasks for the current and upcoming days.</div></li>
+                    </ul>
+                </div>
+                <div class="divider"></div>
+                <div class="subsection">
+                    <h3>Updating Task Progress</h3>
+                    <p>Update your tasks regularly to keep your managers informed of your progress.</p>
+                    <div class="steps-list">
+                        <div class="step">
+                            <div class="step-num">1</div>
+                            <div class="step-text">Locate the task you wish to update in the <strong>Work Queue</strong> on your dashboard.</div>
+                        </div>
+                        <div class="step">
+                            <div class="step-num">2</div>
+                            <div class="step-text">Click the <span class="badge">Update</span> button on the task card.</div>
+                        </div>
+                    </div>
+                    <div class="img-wrap">
+                        <img src="./update_task_modal_en_1773235015822.png" alt="Update Task Modal">
+                    </div>
+                    <div class="steps-list">
+                        <div class="step">
+                            <div class="step-num">3</div>
+                            <div class="step-text">
+                                In the update modal, edit the following:
+                                <ul>
+                                    <li><strong>Status:</strong> Choose from Not Started, In Progress, Done, or Delayed.</li>
+                                    <li><strong>Progress Slider:</strong> Drag the slider to represent your current completion percentage (0–100%).</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-num">4</div>
+                            <div class="step-text">Click <span class="badge">Save Changes</span>. A <em>"Pending update"</em> label will appear until a manager approves it.</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="divider"></div>
+                <div class="subsection">
+                    <h3>AI-Powered Task Guidance</h3>
+                    <div class="ai-box">
+                        <div class="ai-box-header">
+                            <div class="ai-icon">✨</div>
+                            <div class="ai-box-title">AI Daily Advice</div>
+                        </div>
+                        <p>Each task in your Work Queue includes an AI-generated guidance panel that analyzes task details and provides actionable hints on how to approach and complete the work. This feature helps you:</p>
+                        <ul>
+                            <li><strong>Get started faster:</strong> The AI reviews the task title, description, and priority to suggest a clear starting point and recommended approach.</li>
+                            <li><strong>Work more efficiently:</strong> Receive practical productivity tips tailored to the specific type of task you are working on.</li>
+                            <li><strong>Avoid common pitfalls:</strong> The AI highlights potential challenges and best practices so you can plan your work accordingly.</li>
+                        </ul>
+                        <p style="margin-top:0.8rem;margin-bottom:0;">Look for the <span class="badge">AI Daily Advice</span> box on your task cards to take advantage of these smart recommendations.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 3 -->
+        <div class="section" id="sec3">
+            <div class="section-header">
+                <div class="section-num">3</div>
+                <div class="section-header-text">
+                    <h2>Section Manager Guide</h2>
+                    <p>Managing teams, assigning tasks, and approving plans</p>
+                </div>
+            </div>
+            <div class="section-body">
+                <div class="subsection">
+                    <h3>Manager Dashboard</h3>
+                    <div class="img-wrap">
+                        <img src="./dashboard_section_manager_1773235226675.png" alt="Section Manager Dashboard">
+                    </div>
+                    <p>As a section manager, your dashboard provides branch-level metrics at a glance:</p>
+                    <ul class="features-list">
+                        <li><span class="feat-dot"></span><div><strong>Overall Progress:</strong> View your entire branch's completion percentage at a glance.</div></li>
+                        <li><span class="feat-dot"></span><div><strong>Workforce Table:</strong> Individual employee stats — current capacity and plan status (Draft, Rejected, etc.).</div></li>
+                        <li><span class="feat-dot"></span><div><strong>Pending Approvals:</strong> Identifies plans that urgently require your review and action.</div></li>
+                    </ul>
+                </div>
+                <div class="divider"></div>
+                <div class="subsection">
+                    <h3>Managing Work Plans</h3>
+                    <div class="img-wrap">
+                        <img src="./work_plans_section_manager_1773235239605.png" alt="Section Manager Work Plans">
+                    </div>
+                    <p>Navigate to <strong>Work Plans</strong> via the sidebar to manage team schedules.</p>
+                    <div class="steps-list">
+                        <div class="step">
+                            <div class="step-num">1</div>
+                            <div class="step-text">Use the <strong>Date Range</strong> and <strong>Employee</strong> filters at the top to focus on a specific team member.</div>
+                        </div>
+                        <div class="step">
+                            <div class="step-num">2</div>
+                            <div class="step-text">Review Draft plans (marked <span class="badge">Draft</span>) for each day in the timeline view.</div>
+                        </div>
+                        <div class="step">
+                            <div class="step-num">3</div>
+                            <div class="step-text">Click the <strong>Gear icon ⚙ (Actions)</strong> next to a specific day, then click <span class="badge">Approve</span> or <span class="badge">Reject</span>.</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="divider"></div>
+                <div class="subsection">
+                    <h3>AI-Powered Plan Generation</h3>
+                    <div class="ai-box">
+                        <div class="ai-box-header">
+                            <div class="ai-icon">🤖</div>
+                            <div class="ai-box-title">Generate Plan AI</div>
+                        </div>
+                        <p>Instead of manually building daily work plans for each employee, use the AI-powered plan generator to automatically create optimized schedules. On the Work Plans page, click <span class="badge">Generate Plan AI</span> to let the system intelligently distribute tasks across the selected time period.</p>
+                        <ul>
+                            <li><strong>Automatic scheduling:</strong> The AI analyzes pending tasks, priorities, and estimated hours to build a balanced daily plan for each employee.</li>
+                            <li><strong>Time optimization:</strong> Tasks are arranged to maximize productivity by considering workload distribution and priority levels.</li>
+                            <li><strong>Editable output:</strong> AI-generated plans are created in Draft status, giving you full control to review, adjust, and approve before activation.</li>
+                        </ul>
+                        <p style="margin-top:0.8rem;margin-bottom:0;">You can also use the <span class="badge">Manual Generate</span> button if you prefer to build the plan yourself.</p>
+                    </div>
+                </div>
+                <div class="divider"></div>
+                <div class="subsection">
+                    <h3>Assigning New Tasks</h3>
+                    <div class="steps-list">
+                        <div class="step">
+                            <div class="step-num">1</div>
+                            <div class="step-text">On an employee's Work Plan row, click the <strong>Gear icon ⚙</strong> for a specific day.</div>
+                        </div>
+                        <div class="step">
+                            <div class="step-num">2</div>
+                            <div class="step-text">Select <span class="badge">Assign New Task</span> from the menu.</div>
+                        </div>
+                    </div>
+                    <div class="img-wrap">
+                        <img src="./assign_task_modal_section_manager_1773235504576.png" alt="Assign Task Form">
+                    </div>
+                    <div class="steps-list">
+                        <div class="step">
+                            <div class="step-num">3</div>
+                            <div class="step-text">Fill in: Task Title, Description, Priority, Estimated Hours, and Due Date.</div>
+                        </div>
+                        <div class="step">
+                            <div class="step-num">4</div>
+                            <div class="step-text">Click <span class="badge">Assign</span> to immediately add the task to the employee's plan.</div>
+                        </div>
+                    </div>
+                    <div class="ai-box">
+                        <div class="ai-box-header">
+                            <div class="ai-icon">💡</div>
+                            <div class="ai-box-title">AI Task Hints</div>
+                        </div>
+                        <p>When you assign a new task, the system automatically generates AI-powered guidance for the employee. The assigned employee will receive intelligent suggestions on how to approach the task, helping them get started quickly and work more effectively without needing additional direction from you.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 4 -->
+        <div class="section" id="sec4">
+            <div class="section-header">
+                <div class="section-num">4</div>
+                <div class="section-header-text">
+                    <h2>Department Manager Guide</h2>
+                    <p>Comprehensive oversight of all sections and teams</p>
+                </div>
+            </div>
+            <div class="section-body">
+                <div class="subsection">
+                    <h3>High-Level Dashboard</h3>
+                    <p>As a Department Manager, you have comprehensive oversight of all sections within the department, allowing you to identify bottlenecks and review broad workforce performance.</p>
+                    <div class="img-wrap">
+                        <img src="./dashboard_dept_manager_en_1773235690071.png" alt="Department Manager Dashboard">
+                    </div>
+                    <p>This dashboard mirrors the Section Manager view but scales to include all employees across branches. Utilize the <strong>60-day charts</strong> to identify long-term trends in task completion and delays.</p>
+                </div>
+                <div class="divider"></div>
+                <div class="subsection">
+                    <h3>Approving & Reviewing Hierarchical Plans</h3>
+                    <div class="img-wrap">
+                        <img src="./work_plans_dept_manager_1773235616282.png" alt="Department Manager Work Plans">
+                    </div>
+                    <div class="steps-list">
+                        <div class="step">
+                            <div class="step-num">1</div>
+                            <div class="step-text">Navigate to <strong>Work Plans</strong> to view tasks across the entire department.</div>
+                        </div>
+                        <div class="step">
+                            <div class="step-num">2</div>
+                            <div class="step-text">Use the timeline to inspect blocking tasks. Delayed tasks appear in a dedicated section at the bottom of the page.</div>
+                        </div>
+                        <div class="step">
+                            <div class="step-num">3</div>
+                            <div class="step-text">You hold full administrative authority to <strong>Approve</strong> or <strong>Reject</strong> plans if lower-level approvals are delayed.</div>
+                        </div>
+                        <div class="step">
+                            <div class="step-num">4</div>
+                            <div class="step-text">Check the <strong>History</strong> of any task via the action menu and selecting <span class="badge">View History</span> to audit all changes.</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="divider"></div>
+                <div class="subsection">
+                    <h3>AI Across Your Department</h3>
+                    <div class="ai-box">
+                        <div class="ai-box-header">
+                            <div class="ai-icon">🏛</div>
+                            <div class="ai-box-title">Department-Wide AI Intelligence</div>
+                        </div>
+                        <p>As a Department Manager, you benefit from AI features at every level of the hierarchy:</p>
+                        <ul>
+                            <li>Section Managers under your supervision use <span class="badge">Generate Plan AI</span> to create optimized work plans for their teams.</li>
+                            <li>All employees receive AI-generated task guidance automatically to improve their daily productivity.</li>
+                            <li>This ensures consistent quality and efficiency across your entire department without additional manual oversight.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+</div>
+
+<footer>
+    <p>Naif Arab University for Security Sciences — <span>Task Planning System</span></p>
+    <p style="margin-top:0.4rem;">Institutional Resources Agency | Information Technology Department</p>
+</footer>
+
+</body>
+</html>
